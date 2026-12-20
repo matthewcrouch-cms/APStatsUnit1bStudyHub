@@ -543,6 +543,7 @@ const ALL_MC=SECTIONS.flatMap(s=>s.mc.map(q=>Object.assign({sec:s},q)));
 const MIX_POOL=ALL_MC.concat((typeof EXTRA_MIX!=='undefined'?EXTRA_MIX:[]));
 let current=SECTIONS[0].id, sub='review';
 try{ const c=localStorage.getItem(KEY+'-cur'); if(c&&SECTIONS.find(s=>s.id===c)) current=c; }catch(e){}
+try{ const h=decodeURIComponent(location.hash.slice(1)); if(h&&SECTIONS.find(s=>s.id===h)){ current=h; sub='review'; setTimeout(()=>{ const tp=document.getElementById('topicPanel'); if(tp) tp.scrollIntoView({block:'start'}); },150); } }catch(e){}   // deep link from the homework platform, e.g. #s5
 
 /* ===================== RENDERING ===================== */
 const L='ABCDEFG';
